@@ -1,0 +1,6 @@
+#!/bin/bash
+SRC=/mnt/toko-btrfs
+DST=/mnt/toko-btrfs/snapshots
+TS=$(date +%Y%m%d-%H%M%S)
+btrfs subvolume snapshot -r $SRC $DST/auto-$TS && echo "$TS" >> /var/log/snap-toko.log
+ls -d $DST/auto-* | head -n -8 | xargs -r btrfs subvolume delete

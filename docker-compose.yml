@@ -1,0 +1,29 @@
+# Toko Online UMKM versi container (web + api/database)
+# Port 8081 dipakai agar tidak bentrok dengan Nginx VM di port 80.
+services:
+  api:
+    build:
+      context: .
+      dockerfile: docker/api.Dockerfile
+    image: toko-api:1.0
+    container_name: toko-api
+    env_file:
+      - .env
+    volumes:
+      - /mnt/toko-btrfs/uji-docker:/data
+    restart: unless-stopped
+
+  web:
+    build:
+      context: .
+      dockerfile: docker/web.Dockerfile
+    image: toko-web:1.0
+    container_name: toko-web
+    ports:
+      - "8081:80"
+    depends_on:
+      - api
+    restart: unless-stopped
+
+volumes:
+  toko-data:

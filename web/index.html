@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Toko Online UMKM</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 0; background: #faf6f1; color: #1f2937; }
+  header { background: #9a3412; color: #fff; padding: 16px 24px; }
+  header small { opacity: .85; }
+  main { max-width: 1000px; margin: 20px auto; padding: 0 16px; }
+  .kartu { background: #fff; border-radius: 10px; padding: 16px 20px; margin-bottom: 16px;
+           box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+  h2 { font-size: 1.05rem; margin-top: 0; color: #9a3412; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
+  .produk { border: 1px solid #eadfd4; border-radius: 8px; padding: 10px; font-size: .9rem; }
+  .produk.fs { border: 2px solid #dc2626; background: #fff5f5; }
+  .harga { font-weight: 700; color: #9a3412; }
+  .habis { color: #b91c1c; font-weight: 600; }
+  select, input, button { font: inherit; padding: 6px 10px; margin: 4px 4px 4px 0; }
+  button { background: #9a3412; color: #fff; border: 0; border-radius: 6px; cursor: pointer; }
+  pre { background: #f3f4f6; padding: 10px; border-radius: 6px; overflow-x: auto; }
+</style>
+</head>
+<body>
+<header>
+  <strong>Toko Online UMKM</strong><br>
+  <small>VPS praktikum Sistem Operasi Kelas D — semua data fiktif</small>
+</header>
+<main>
+  <div class="kartu"><h2>Status server</h2><pre id="status">memuat…</pre></div>
+  <div class="kartu">
+    <h2>Katalog produk</h2>
+    <select id="kategori">
+      <option value="">Semua kategori</option><option>Makanan</option><option>Minuman</option>
+      <option>Kerajinan</option><option>Fesyen</option><option>Pertanian</option>
+    </select>
+    <div class="grid" id="produk"></div>
+  </div>
+  <div class="kartu">
+    <h2>Checkout (uji coba)</h2>
+    <input id="idc" placeholder="ID pelanggan, mis. C0001">
+    <input id="idp" placeholder="ID produk, mis. P999">
+    <input id="jml" type="number" min="1" value="1" style="width:80px">
+    <button id="beli">Beli</button>
+    <pre id="hasil">—</pre>
+  </div>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const rupiah = (n) => 'Rp' + n.toLocaleString('id-ID');
+async function muatStatus() {
+  try { $('status').textContent = JSON.stringify(await (await fetch('/api/status')).json(), null, 2); }
+  catch (e) { $('status').textContent = 'API tidak dapat dihubungi: ' + e; }
+}
+async function muatProduk() {
+  const k = $('kategori').value;
+  const data = await (await fetch('/api/produk' + (k ? '?kategori=' + encodeURIComponent(k) : ''))).json();
+  $('produk').innerHTML = '';
+  for (const p of data) {
+    const d = document.createElement('div');
+    d.className = 'produk' + (p.flash_sale ? ' fs' : '');
+    const nama = document.createElement('div'); nama.textContent = p.id_produk + ' · ' + p.nama;
+    const harga = document.createElement('div'); harga.className = 'harga'; harga.textContent = rupiah(p.harga);
+    const stok = document.createElement('div');
+    stok.textContent = 'Stok: ' + p.stok; if (p.stok <= 0) stok.className = 'habis';
+    d.append(nama, harga, stok);
+    $('produk').appendChild(d);
+  }
+}
+$('kategori').addEventListener('change', muatProduk);
+$('beli').addEventListener('click', async () => {
+  const body = JSON.stringify({ id_pelanggan: $('idc').value.trim(), id_produk: $('idp').value.trim(),
+                                jumlah: parseInt($('jml').value, 10) });
+  const r = await fetch('/api/checkout', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body });
+  $('hasil').textContent = r.status + ' ' + JSON.stringify(await r.json(), null, 2);
+  muatProduk();
+});
+muatStatus(); muatProduk();
+</script>
+</body>
+</html>

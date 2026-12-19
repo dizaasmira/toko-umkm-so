@@ -1,0 +1,10 @@
+# Override batas sumber daya (cgroups). Pakai bersama file utama:
+#   docker compose -f docker-compose.yml -f docker-compose.limit.yml up -d
+services:
+  api:
+    mem_limit: 128m
+    cpus: "0.5"
+    pids_limit: 512
+  web:
+    mem_limit: 64m
+    cpus: "0.25"

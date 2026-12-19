@@ -1,0 +1,15 @@
+Produk: P999
+Stok awal: 20
+Jumlah pembeli: 500
+Detail kegagalan: {}
+
+Durasi total       : 21.183 detik
+Berhasil (201)     : 20
+Stok habis (409)   : 480
+Kegagalan lain     : 0
+Stok akhir         : 0
+Rata-rata respons  : 9898.94 ms
+P95 respons        : 15941.75 ms
+Persentase gagal   : 0.00%
+
+HASIL: LULUS - tidak terjadi overselling.

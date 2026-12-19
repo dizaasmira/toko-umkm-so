@@ -1,0 +1,15 @@
+Produk: P999
+Stok awal: 20
+Jumlah pembeli: 500
+Detail kegagalan: {'gagal: TimeoutError': 297}
+
+Durasi total       : 80.969 detik
+Berhasil (201)     : 20
+Stok habis (409)   : 183
+Kegagalan lain     : 297
+Stok akhir         : 0
+Rata-rata respons  : 47369.65 ms
+P95 respons        : 77127.27 ms
+Persentase gagal   : 59.40%
+
+HASIL: TIDAK LULUS - periksa transaksi dan respons API.

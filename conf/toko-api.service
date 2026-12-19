@@ -1,0 +1,16 @@
+# Layanan systemd untuk API Toko Online UMKM
+[Unit]
+Description=API Toko Online UMKM (praktikum Sistem Operasi Kelas D)
+After=network.target
+
+[Service]
+User=toko
+Group=toko
+WorkingDirectory=/opt/toko-umkm/app
+Environment=TOKO_DB=/opt/toko-umkm/data/toko.db
+Environment=TOKO_DELAY_MS=20
+ExecStart=/usr/bin/python3 /opt/toko-umkm/app/api.py
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

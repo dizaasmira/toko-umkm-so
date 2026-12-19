@@ -1,0 +1,14 @@
+# srv-toko-250660121024 | mulai Sat Dec 19 10:39:59 AM UTC 2026
+10:40:01 34.37MiB / 1.604GiB 2.09% pid=5 cpu=0.08% ram_used_MiB=537 swap_used_MiB=1
+10:40:03 34.37MiB / 1.604GiB 2.09% pid=5 cpu=0.10% ram_used_MiB=537 swap_used_MiB=1
+10:40:05 34.38MiB / 1.604GiB 2.09% pid=5 cpu=123.18% ram_used_MiB=533 swap_used_MiB=1
+10:40:08 34.37MiB / 1.604GiB 2.09% pid=5 cpu=0.05% ram_used_MiB=532 swap_used_MiB=1
+10:40:11 34.98MiB / 1.604GiB 2.13% pid=20 cpu=18.40% ram_used_MiB=521 swap_used_MiB=4
+10:40:14 49.27MiB / 1.604GiB 3.00% pid=132 cpu=96.93% ram_used_MiB=555 swap_used_MiB=5
+10:40:17 55.22MiB / 1.604GiB 3.36% pid=241 cpu=77.48% ram_used_MiB=587 swap_used_MiB=10
+10:40:20 48.85MiB / 1.604GiB 2.97% pid=283 cpu=96.00% ram_used_MiB=604 swap_used_MiB=10
+10:40:22 57.15MiB / 1.604GiB 3.48% pid=194 cpu=148.09% ram_used_MiB=602 swap_used_MiB=12
+10:40:39 41.05MiB / 1.604GiB 2.50% pid=107 cpu=136.07% ram_used_MiB=599 swap_used_MiB=12
+10:40:41 35.7MiB / 1.604GiB 2.17% pid=7 cpu=0.13% ram_used_MiB=587 swap_used_MiB=12
+10:40:43 49.42MiB / 1.604GiB 3.01% pid=10 cpu=147.52% ram_used_MiB=597 swap_used_MiB=12
+10:40:46 35.64MiB / 1.604GiB 2.17% pid=7 cpu=0.10% ram_used_MiB=586 swap_used_MiB=12
